@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Sidebar from "@/components/sidebar";
+import Topbar from "@/components/topbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Sidebar />
+        <Topbar />
+        <main className="pl-32 sm:pl-42 md:pl-52 lg:pl-58 xl:pl-70 2xl:pl-90 pr-8 pt-24 md:pt-20 sm:pt-20 pb-8">
         {children}
+        </main>
       </body>
     </html>
   );
